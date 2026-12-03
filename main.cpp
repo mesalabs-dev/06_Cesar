@@ -1,16 +1,16 @@
 /*
 ------------------------------------------------------------------------------
-  Fichier     : main.cpp
-  Auteur(s)   : Sam Nait Abbou, Zarif Nour
+  File        : main.cpp
+  Author(s)   : Sam Nait Abbou, Zarif Nour
   Date        : 2.12.2026
 
-  But         : chiffrer un fichier texte avec le chiffre de César
-                puis le déchiffrer avec la même clé
+  Purpose     : encrypt a text file with the Caesar cipher,
+                then decrypt it with the same key
 
-  Remarque(s) : seules les lettres A-Z et a-z sont décalées,
-                les fichiers d'entrée ne contiennent aucun caractère accentué
+  Note(s)     : only letters A-Z and a-z are shifted,
+                input files contain no accented characters
 
-  Compilateur : gcc
+  Compiler    : gcc
 ------------------------------------------------------------------------------
 */
 
@@ -28,7 +28,7 @@ int main()
 
     try
     {
-        chiffrerFichier(fichierClair, fichierChiffre, cle);
+        encryptFile(fichierClair, fichierChiffre, cle);
 
         if (cle == 0)
         {

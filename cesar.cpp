@@ -1,6 +1,18 @@
-//
-// Created by Sam on 02.12.2026.
-//
+/*
+------------------------------------------------------------------------------
+  File        : cesar.cpp
+  Author(s)   : Sam Nait Abbou, Zarif Nour
+  Date        : 2.12.2026
+
+  Purpose     : definitions of the Caesar cipher file encryption
+                and decryption functions
+
+  Note(s)     : only letters A-Z and a-z are shifted,
+                decryption shifts to the left with the same key
+
+  Compiler    : gcc
+------------------------------------------------------------------------------
+*/
 
 #include "cesar.h"
 #include <fstream>
@@ -9,63 +21,70 @@
 
 using namespace std;
 
-char shiftLetter(char l, int key, bool isRight)
+char shiftLetter(char l, int key, bool is_right)
 {
     // check if the character is upper or lower
     if (isupper(l) || islower(l))
     {
         char base = isupper(l) ? 'A' :'a'; // Adding the proper base for the shifting
 
-        // Check if we need to operate a letter shifting on the right or on the left
-        if (isRight)
+        // Check if we need to operate a letter shifting on the right (Encrypt) or on the left (Decrypt)
+        if (is_right)
         {
-            return static_cast<char>((l - base + key) % 26 + base);
+            return static_cast<char>((l - base + key) % 26 + base); // Encrypt
 
         }else
         {
-            return static_cast<char>((l - base  - key + 26)  % 26 + base);
+            return static_cast<char>((l - base  - key + 26)  % 26 + base); // Decrypt
         }
 
     }
     return l;
 }
 
-void chiffrerFichier(const string& nomFichierSource, const string& nomFichierDestination, int cle){
-    if (cle < 0 || cle > 25)
+void cesarFile(const string& source_name, const string& dest_name, int key, bool is_right)
+{
+    // key validity check
+    if (key < 0 || key > 25)
     {
         throw invalid_argument("La clé doit être comprise entre 0 et 25.");
     }
-    // si la clé est nulle on sort
-    if (cle == 0)
+    // If the key is null, we stop, their no encryption to perform 
+    if (key == 0)
     {
         return;
     }
 
-    ifstream fichierSource(nomFichierSource);
-    if (!fichierSource)
+    // Open files and check for errors
+    ifstream source_file(source_name); // source file
+    if (!source_file)
     {
         throw runtime_error("Impossible d'ouvrir le fichier source.");
     }
 
-    ofstream fichierDestination(nomFichierDestination);
-    if (!fichierDestination)
+    ofstream dest_file(dest_name); // destination
+    if (!dest_file)
     {
         throw runtime_error("Impossible d'ouvrir le fichier destination.");
     }
-    char caractere;
-    while (fichierSource.get(caractere))
+
+    char c;
+    while (source_file.get(c))
     {
-        // Le reste de la division par 26 permet de revenir à A ou a après Z ou z.
-        if (caractere >= 'A' && caractere <= 'Z')
-        {
-            caractere = static_cast<char>('A' + (caractere - 'A' + cle) % 26);
-        }
-        else if (caractere >= 'a' && caractere <= 'z')
-        {
-            caractere = static_cast<char>('a' + (caractere - 'a' + cle) % 26);
-        }
-        fichierDestination.put(caractere);
+        // Shift the letter on the right or on the left
+        dest_file.put(shiftLetter(c,key,is_right));
     }
+}
+
+
+void encryptFile(const string& source_name, const string& dest_name, int key)
+{
+    cesarFile(source_name,dest_name,key,true);
+}
+
+void decryptFile(const string& source_name, const string& dest_name, int key)
+{
+    cesarFile(source_name,dest_name,key,false);
 }
 
 

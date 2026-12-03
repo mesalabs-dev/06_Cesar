@@ -1,6 +1,17 @@
-//
-// Created by Sam on 02.12.2026.
-//
+/*
+------------------------------------------------------------------------------
+  File        : cesar.h
+  Author(s)   : Sam Nait Abbou, Zarif Nour
+  Date        : 2.12.2026
+
+  Purpose     : declarations of the Caesar cipher file encryption
+                and decryption functions
+
+  Note(s)     : -
+
+  Compiler    : gcc
+------------------------------------------------------------------------------
+*/
 
 #ifndef CESAR_H
 #define CESAR_H
@@ -8,6 +19,6 @@
 #include <string>
 using namespace std;
 
-char shiftLetter(char l, int key, bool isRight);
-void chiffrerFichier(const string& nomFichierSource,const string& nomFichierDestination,int cle);
-#endif //INC_06_CESAR_CESAR_H
+void encryptFile(const string& source_name,const string& dest_name,int cle);
+void decryptFile(const string& source_name, const string& dest_name, int key);
+#endif //CESAR_H
