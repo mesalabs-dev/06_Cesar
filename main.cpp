@@ -16,32 +16,38 @@
 
 #include <iostream>
 #include <exception>
+#include <cstdlib>
 #include "cesar.h"
 
 using namespace std;
 
 int main()
 {
-    const string fichierClair = "fichiers_txt/clair.txt";
-    const string fichierChiffre = "fichiers_txt/chiffre.txt";
-    const int cle = 3;
+    const string plain_name = "fichiers_txt/clair.txt";
+    const string encrypted_name = "fichiers_txt/chiffre.txt";
+    const string decrypted_name = "fichiers_txt/dechiffre.txt";
+    const int key = 3;
 
     try
     {
-        encryptFile(fichierClair, fichierChiffre, cle);
-
-        if (cle == 0)
+        if (key == 0)
         {
-            cout << "Clé nulle : aucun fichier de sortie produit." << endl;
-            return 0;
+            cout << "Clé nulle : aucun fichier de sortie produit."<< endl;
         }
+        else
+        {
+            encryptFile(plain_name, encrypted_name, key);
+            cout << "Texte chiffré enregistré dans chiffre.txt." << endl;
+            decryptFile(encrypted_name, decrypted_name, key);
+            cout << "Texte déchiffré enregistré dans dechiffre.txt." << endl;
+        }
+        
 
-        cout << "Texte chiffré enregistré dans chiffre.txt." << endl;
     }
-    catch (const exception& erreur)
+    catch (const exception& error)
     {
-        cerr << erreur.what() << endl;
-        return 1;
+        cerr << error.what() << endl;
+        return EXIT_FAILURE;
     }
 
     return EXIT_SUCCESS;

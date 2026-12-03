@@ -21,7 +21,7 @@
 
 using namespace std;
 
-char shiftLetter(char l, int key, bool is_right)
+static char shiftLetter(const char l, const int key, const bool is_right)
 {
     // check if the character is upper or lower
     if (isupper(l) || islower(l))
@@ -42,16 +42,17 @@ char shiftLetter(char l, int key, bool is_right)
     return l;
 }
 
-void cesarFile(const string& source_name, const string& dest_name, int key, bool is_right)
+static void cesarFile(const string& source_name, const string& dest_name, int key, bool is_right)
 {
     // key validity check
     if (key < 0 || key > 25)
     {
         throw invalid_argument("La clé doit être comprise entre 0 et 25.");
     }
-    // If the key is null, we stop, their no encryption to perform 
+    // If the key is null, we stop, there is no encryption to perform
     if (key == 0)
     {
+
         return;
     }
 

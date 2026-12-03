@@ -17,8 +17,7 @@
 #define CESAR_H
 
 #include <string>
-using namespace std;
 
-void encryptFile(const string& source_name,const string& dest_name,int cle);
-void decryptFile(const string& source_name, const string& dest_name, int key);
+void encryptFile(const std::string& source_name,const std::string& dest_name,int key);
+void decryptFile(const std::string& source_name, const std::string& dest_name, int key);
 #endif //CESAR_H
