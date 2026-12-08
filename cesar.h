@@ -18,6 +18,6 @@
 
 #include <string>
 
-void encryptFile(const std::string& source_name,const std::string& dest_name,int key);
-void decryptFile(const std::string& source_name, const std::string& dest_name, int key);
+bool encryptFile(const std::string& source_name,const std::string& dest_name,int key);
+bool decryptFile(const std::string& source_name, const std::string& dest_name, int key);
 #endif //CESAR_H

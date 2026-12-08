@@ -42,7 +42,7 @@ static char shiftLetter(const char l, const int key, const bool is_right)
     return l;
 }
 
-static void cesarFile(const string& source_name, const string& dest_name, int key, bool is_right)
+static bool cesarFile(const string& source_name, const string& dest_name, int key, bool is_right)
 {
     // key validity check
     if (key < 0 || key > 25)
@@ -52,8 +52,7 @@ static void cesarFile(const string& source_name, const string& dest_name, int ke
     // If the key is null, we stop, there is no encryption to perform
     if (key == 0)
     {
-
-        return;
+        return false;
     }
 
     // Open files and check for errors
@@ -75,17 +74,19 @@ static void cesarFile(const string& source_name, const string& dest_name, int ke
         // Shift the letter on the right or on the left
         dest_file.put(shiftLetter(c,key,is_right));
     }
+
+    return true;
 }
 
 
-void encryptFile(const string& source_name, const string& dest_name, int key)
+bool encryptFile(const string& source_name, const string& dest_name, int key)
 {
-    cesarFile(source_name,dest_name,key,true);
+    return cesarFile(source_name,dest_name,key,true);
 }
 
-void decryptFile(const string& source_name, const string& dest_name, int key)
+bool decryptFile(const string& source_name, const string& dest_name, int key)
 {
-    cesarFile(source_name,dest_name,key,false);
+    return cesarFile(source_name,dest_name,key,false);
 }
 
 

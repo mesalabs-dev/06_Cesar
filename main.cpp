@@ -30,13 +30,12 @@ int main()
 
     try
     {
-        if (key == 0)
+        if (!encryptFile(plain_name, encrypted_name, key))
         {
             cout << "Clé nulle : aucun fichier de sortie produit."<< endl;
         }
         else
         {
-            encryptFile(plain_name, encrypted_name, key);
             cout << "Texte chiffré enregistré dans chiffre.txt." << endl;
             decryptFile(encrypted_name, decrypted_name, key);
             cout << "Texte déchiffré enregistré dans dechiffre.txt." << endl;
